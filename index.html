@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مع الأصدقاء - لعبة الأسئلة والأجوبة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- صفحة البداية -->
+        <div id="home-screen" class="screen active">
+            <div class="logo">
+                <h1>مع الأصدقاء</h1>
+                <p>لعبة الأسئلة والأجوبة</p>
+            </div>
+            <div class="buttons">
+                <button id="create-room-btn" class="btn primary-btn">إنشاء غرفة جديدة</button>
+                <button id="join-room-btn" class="btn secondary-btn">الانضمام إلى غرفة</button>
+            </div>
+            <div class="how-to-play">
+                <h3>كيفية اللعب</h3>
+                <ul>
+                    <li>أنشئ غرفة جديدة أو انضم إلى غرفة موجودة</li>
+                    <li>شارك رمز الغرفة مع أصدقائك</li>
+                    <li>اختر فئة الأسئلة التي تفضلها</li>
+                    <li>أجب على الأسئلة بكل صراحة</li>
+                    <li>استمتع بوقتك مع أصدقائك!</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- صفحة إنشاء غرفة -->
+        <div id="create-room-screen" class="screen">
+            <h2>إنشاء غرفة جديدة</h2>
+            <div class="form-group">
+                <label for="creator-name">اسمك:</label>
+                <input type="text" id="creator-name" placeholder="أدخل اسمك هنا">
+            </div>
+            <div class="form-group">
+                <label for="room-name">اسم الغرفة (اختياري):</label>
+                <input type="text" id="room-name" placeholder="أدخل اسم الغرفة">
+            </div>
+            <div class="buttons">
+                <button id="start-room-btn" class="btn primary-btn">إنشاء الغرفة</button>
+                <button class="btn back-btn">رجوع</button>
+            </div>
+        </div>
+
+        <!-- صفحة الانضمام إلى غرفة -->
+        <div id="join-room-screen" class="screen">
+            <h2>الانضمام إلى غرفة</h2>
+            <div class="form-group">
+                <label for="player-name">اسمك:</label>
+                <input type="text" id="player-name" placeholder="أدخل اسمك هنا">
+            </div>
+            <div class="form-group">
+                <label for="room-code">رمز الغرفة:</label>
+                <input type="text" id="room-code" placeholder="أدخل رمز الغرفة">
+            </div>
+            <div class="buttons">
+                <button id="join-room-submit-btn" class="btn primary-btn">انضمام</button>
+                <button class="btn back-btn">رجوع</button>
+            </div>
+        </div>
+
+        <!-- صفحة انتظار اللاعبين -->
+        <div id="waiting-room-screen" class="screen">
+            <h2>غرفة الانتظار</h2>
+            <div class="room-info">
+                <p>رمز الغرفة: <span id="room-code-display" class="room-code"></span></p>
+                <button id="copy-room-code" class="btn small-btn"><i class="fas fa-copy"></i> نسخ الرمز</button>
+            </div>
+            <div class="players-list">
+                <h3>اللاعبون</h3>
+                <ul id="players-list">
+                    <!-- سيتم إضافة اللاعبين هنا ديناميكيًا -->
+                </ul>
+            </div>
+            <div class="game-options">
+                <h3>إعدادات اللعبة</h3>
+                <div class="form-group">
+                    <label for="category-select">اختر فئة الأسئلة:</label>
+                    <select id="category-select">
+                        <option value="all">جميع الفئات</option>
+                        <option value="personality">الشخصية والقيم</option>
+                        <option value="ambitions">الطموحات والأحلام</option>
+                        <option value="relationships">العلاقات الاجتماعية</option>
+                        <option value="experiences">المواقف والتجارب</option>
+                        <option value="opinions">الآراء والمعتقدات</option>
+                    </select>
+                </div>
+            </div>
+            <div class="buttons">
+                <button id="start-game-btn" class="btn primary-btn">بدء اللعبة</button>
+                <button id="leave-room-btn" class="btn secondary-btn">مغادرة الغرفة</button>
+            </div>
+        </div>
+
+        <!-- صفحة اللعبة -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <h2>مع الأصدقاء</h2>
+                <div class="room-info">
+                    <p>رمز الغرفة: <span class="room-code"></span></p>
+                </div>
+            </div>
+            <div class="game-content">
+                <div class="question-container">
+                    <p id="current-question" class="question"></p>
+                    <p id="current-player" class="player-turn"></p>
+                </div>
+                <div class="answer-container">
+                    <textarea id="answer-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                    <button id="submit-answer-btn" class="btn primary-btn">إرسال الإجابة</button>
+                </div>
+                <div class="answers-display">
+                    <h3>الإجابات</h3>
+                    <div id="answers-list">
+                        <!-- سيتم إضافة الإجابات هنا ديناميكيًا -->
+                    </div>
+                </div>
+            </div>
+            <div class="game-controls">
+                <button id="next-question-btn" class="btn primary-btn">السؤال التالي</button>
+                <button id="end-game-btn" class="btn secondary-btn">إنهاء اللعبة</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 مع الأصدقاء - لعبة الأسئلة والأجوبة</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
