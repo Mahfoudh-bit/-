@@ -3,134 +3,260 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مع الأصدقاء - لعبة الأسئلة والأجوبة</title>
+    <title>كريبتو إنفست | منصة استثمار العملات الرقمية</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <!-- صفحة البداية -->
-        <div id="home-screen" class="screen active">
+    <!-- التنبيهات -->
+    <div id="notification-container"></div>
+
+    <!-- الهيدر -->
+    <header>
+        <nav class="container">
             <div class="logo">
-                <h1>مع الأصدقاء</h1>
-                <p>لعبة الأسئلة والأجوبة</p>
+                <i class="fas fa-chart-line"></i>
+                <span>كريبتو<span>إنفست</span></span>
             </div>
-            <div class="buttons">
-                <button id="create-room-btn" class="btn primary-btn">إنشاء غرفة جديدة</button>
-                <button id="join-room-btn" class="btn secondary-btn">الانضمام إلى غرفة</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#packages">الباقات</a></li>
+                <li><a href="#about">عن المنصة</a></li>
+                <li class="auth-btns">
+                    <button class="btn btn-outline" id="login-nav-btn">دخول</button>
+                    <button class="btn btn-primary" id="register-nav-btn">ابدأ الآن</button>
+                </li>
+            </ul>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
             </div>
-            <div class="how-to-play">
-                <h3>كيفية اللعب</h3>
-                <ul>
-                    <li>أنشئ غرفة جديدة أو انضم إلى غرفة موجودة</li>
-                    <li>شارك رمز الغرفة مع أصدقائك</li>
-                    <li>اختر فئة الأسئلة التي تفضلها</li>
-                    <li>أجب على الأسئلة بكل صراحة</li>
-                    <li>استمتع بوقتك مع أصدقائك!</li>
-                </ul>
-            </div>
-        </div>
+        </nav>
+    </header>
 
-        <!-- صفحة إنشاء غرفة -->
-        <div id="create-room-screen" class="screen">
-            <h2>إنشاء غرفة جديدة</h2>
-            <div class="form-group">
-                <label for="creator-name">اسمك:</label>
-                <input type="text" id="creator-name" placeholder="أدخل اسمك هنا">
-            </div>
-            <div class="form-group">
-                <label for="room-name">اسم الغرفة (اختياري):</label>
-                <input type="text" id="room-name" placeholder="أدخل اسم الغرفة">
-            </div>
-            <div class="buttons">
-                <button id="start-room-btn" class="btn primary-btn">إنشاء الغرفة</button>
-                <button class="btn back-btn">رجوع</button>
-            </div>
-        </div>
-
-        <!-- صفحة الانضمام إلى غرفة -->
-        <div id="join-room-screen" class="screen">
-            <h2>الانضمام إلى غرفة</h2>
-            <div class="form-group">
-                <label for="player-name">اسمك:</label>
-                <input type="text" id="player-name" placeholder="أدخل اسمك هنا">
-            </div>
-            <div class="form-group">
-                <label for="room-code">رمز الغرفة:</label>
-                <input type="text" id="room-code" placeholder="أدخل رمز الغرفة">
-            </div>
-            <div class="buttons">
-                <button id="join-room-submit-btn" class="btn primary-btn">انضمام</button>
-                <button class="btn back-btn">رجوع</button>
-            </div>
-        </div>
-
-        <!-- صفحة انتظار اللاعبين -->
-        <div id="waiting-room-screen" class="screen">
-            <h2>غرفة الانتظار</h2>
-            <div class="room-info">
-                <p>رمز الغرفة: <span id="room-code-display" class="room-code"></span></p>
-                <button id="copy-room-code" class="btn small-btn"><i class="fas fa-copy"></i> نسخ الرمز</button>
-            </div>
-            <div class="players-list">
-                <h3>اللاعبون</h3>
-                <ul id="players-list">
-                    <!-- سيتم إضافة اللاعبين هنا ديناميكيًا -->
-                </ul>
-            </div>
-            <div class="game-options">
-                <h3>إعدادات اللعبة</h3>
-                <div class="form-group">
-                    <label for="category-select">اختر فئة الأسئلة:</label>
-                    <select id="category-select">
-                        <option value="all">جميع الفئات</option>
-                        <option value="personality">الشخصية والقيم</option>
-                        <option value="ambitions">الطموحات والأحلام</option>
-                        <option value="relationships">العلاقات الاجتماعية</option>
-                        <option value="experiences">المواقف والتجارب</option>
-                        <option value="opinions">الآراء والمعتقدات</option>
-                    </select>
+    <main>
+        <!-- قسم الهيرو -->
+        <section id="hero" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <h1>استثمر في مستقبل <span>العملات الرقمية</span></h1>
+                    <p>منصة آمنة وموثوقة لتحقيق أرباح يومية تصل إلى 20% خلال 24 ساعة فقط. ابدأ رحلتك الاستثمارية اليوم.</p>
+                    <div class="hero-btns">
+                        <button class="btn btn-primary btn-lg" id="hero-start-btn">ابدأ الاستثمار</button>
+                        <button class="btn btn-secondary btn-lg">تعلم المزيد</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://img.freepik.com/free-vector/cryptocurrency-bitcoin-golden-coin-stack-with-growth-chart-trading-investment-concept_1150-51151.jpg" alt="Crypto Investment">
                 </div>
             </div>
-            <div class="buttons">
-                <button id="start-game-btn" class="btn primary-btn">بدء اللعبة</button>
-                <button id="leave-room-btn" class="btn secondary-btn">مغادرة الغرفة</button>
-            </div>
-        </div>
+        </section>
 
-        <!-- صفحة اللعبة -->
-        <div id="game-screen" class="screen">
-            <div class="game-header">
-                <h2>مع الأصدقاء</h2>
-                <div class="room-info">
-                    <p>رمز الغرفة: <span class="room-code"></span></p>
+        <!-- قسم الباقات -->
+        <section id="packages" class="packages">
+            <div class="container">
+                <div class="section-title">
+                    <h2>باقات الاستثمار</h2>
+                    <p>اختر الباقة المناسبة لك وابدأ في جني الأرباح خلال 24 ساعة</p>
                 </div>
-            </div>
-            <div class="game-content">
-                <div class="question-container">
-                    <p id="current-question" class="question"></p>
-                    <p id="current-player" class="player-turn"></p>
-                </div>
-                <div class="answer-container">
-                    <textarea id="answer-input" placeholder="اكتب إجابتك هنا..."></textarea>
-                    <button id="submit-answer-btn" class="btn primary-btn">إرسال الإجابة</button>
-                </div>
-                <div class="answers-display">
-                    <h3>الإجابات</h3>
-                    <div id="answers-list">
-                        <!-- سيتم إضافة الإجابات هنا ديناميكيًا -->
+                <div class="packages-grid">
+                    <!-- باقة فضية -->
+                    <div class="package-card">
+                        <div class="package-header">
+                            <h3>الباقة الفضية</h3>
+                            <div class="price">5% <span>ربح</span></div>
+                        </div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> استثمار من 100$ - 1000$</li>
+                            <li><i class="fas fa-check"></i> أرباح خلال 24 ساعة</li>
+                            <li><i class="fas fa-check"></i> دعم فني 24/7</li>
+                            <li><i class="fas fa-check"></i> سحب فوري</li>
+                        </ul>
+                        <button class="btn btn-primary btn-full invest-btn" data-package="silver">اشترك الآن</button>
+                    </div>
+                    <!-- باقة ذهبية -->
+                    <div class="package-card featured">
+                        <div class="badge">الأكثر شيوعاً</div>
+                        <div class="package-header">
+                            <h3>الباقة الذهبية</h3>
+                            <div class="price">12% <span>ربح</span></div>
+                        </div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> استثمار من 1000$ - 5000$</li>
+                            <li><i class="fas fa-check"></i> أرباح خلال 24 ساعة</li>
+                            <li><i class="fas fa-check"></i> مدير حساب خاص</li>
+                            <li><i class="fas fa-check"></i> سحب فوري</li>
+                        </ul>
+                        <button class="btn btn-primary btn-full invest-btn" data-package="gold">اشترك الآن</button>
+                    </div>
+                    <!-- باقة VIP -->
+                    <div class="package-card">
+                        <div class="package-header">
+                            <h3>باقة VIP</h3>
+                            <div class="price">25% <span>ربح</span></div>
+                        </div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> استثمار من 5000$ فأكثر</li>
+                            <li><i class="fas fa-check"></i> أرباح خلال 24 ساعة</li>
+                            <li><i class="fas fa-check"></i> توصيات حصرية</li>
+                            <li><i class="fas fa-check"></i> سحب فوري</li>
+                        </ul>
+                        <button class="btn btn-primary btn-full invest-btn" data-package="vip">اشترك الآن</button>
                     </div>
                 </div>
             </div>
-            <div class="game-controls">
-                <button id="next-question-btn" class="btn primary-btn">السؤال التالي</button>
-                <button id="end-game-btn" class="btn secondary-btn">إنهاء اللعبة</button>
+        </section>
+
+        <!-- قسم التسجيل والدخول (مودال) -->
+        <div id="auth-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">دخول</button>
+                    <button class="tab-btn" data-tab="register">حساب جديد</button>
+                </div>
+
+                <div id="login-form" class="auth-form active">
+                    <h3>تسجيل الدخول</h3>
+                    <form>
+                        <div class="form-group">
+                            <label>البريد الإلكتروني</label>
+                            <input type="email" id="login-email" required placeholder="example@mail.com">
+                        </div>
+                        <div class="form-group">
+                            <label>كلمة المرور</label>
+                            <input type="password" id="login-password" required placeholder="********">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">دخول</button>
+                    </form>
+                </div>
+
+                <div id="register-form" class="auth-form">
+                    <h3>إنشاء حساب جديد</h3>
+                    <form>
+                        <div class="form-group">
+                            <label>الاسم الكامل</label>
+                            <input type="text" id="reg-name" required placeholder="أدخل اسمك الكامل">
+                        </div>
+                        <div class="form-group">
+                            <label>البريد الإلكتروني</label>
+                            <input type="email" id="reg-email" required placeholder="example@mail.com">
+                        </div>
+                        <div class="form-group">
+                            <label>كلمة المرور</label>
+                            <input type="password" id="reg-password" required placeholder="********">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">إنشاء الحساب</button>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
+
+        <!-- قسم الداشبورد -->
+        <section id="dashboard" class="dashboard" style="display: none;">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>مرحباً، <span id="user-display-name">المستخدم</span></h2>
+                    <button class="btn btn-outline" id="logout-btn">خروج</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-wallet"></i>
+                        <div class="stat-info">
+                            <span>الرصيد الكلي</span>
+                            <h3 id="total-balance">$0.00</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-coins"></i>
+                        <div class="stat-info">
+                            <span>الأرباح</span>
+                            <h3 id="total-profits" class="text-success">$0.00</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-info">
+                            <span>استثمارات نشطة</span>
+                            <h3 id="active-investments">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- محفظة العملات -->
+                    <div class="dashboard-card">
+                        <h3>العمليات المالية</h3>
+                        <div class="wallet-tabs">
+                            <button class="wallet-tab active" data-action="deposit">إيداع</button>
+                            <button class="wallet-tab" data-action="withdraw">سحب</button>
+                        </div>
+                        <div id="deposit-section" class="wallet-form active">
+                            <p>أدخل المبلغ المراد إيداعه في محفظتك</p>
+                            <div class="form-group">
+                                <input type="number" id="deposit-amount" placeholder="المبلغ بالدولار ($)">
+                            </div>
+                            <button class="btn btn-primary btn-full" id="confirm-deposit">تأكيد الإيداع</button>
+                        </div>
+                        <div id="withdraw-section" class="wallet-form">
+                            <p>أدخل المبلغ المراد سحبه إلى حسابك</p>
+                            <div class="form-group">
+                                <input type="number" id="withdraw-amount" placeholder="المبلغ بالدولار ($)">
+                            </div>
+                            <button class="btn btn-secondary btn-full" id="confirm-withdraw">تأكيد السحب</button>
+                        </div>
+                    </div>
+
+                    <!-- تاريخ العمليات -->
+                    <div class="dashboard-card">
+                        <h3>تاريخ العمليات</h3>
+                        <div class="transactions-list" id="transactions-list">
+                            <p class="empty-msg">لا توجد عمليات بعد</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="active-investments-section">
+                    <h3>استثماراتك النشطة</h3>
+                    <div class="investments-grid" id="active-investments-list">
+                        <!-- ستظهر الاستثمارات النشطة هنا -->
+                        <p class="empty-msg">ليس لديك استثمارات نشطة حالياً. اختر باقة وابدأ الآن!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>© 2025 مع الأصدقاء - لعبة الأسئلة والأجوبة</p>
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>كريبتو<span>إنفست</span></span>
+                </div>
+                <p>المنصة الرائدة في استثمار العملات الرقمية وتحقيق عوائد مجزية بطريقة آمنة وسهلة.</p>
+            </div>
+            <div class="footer-links">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>تابعنا</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>جميع الحقوق محفوظة &copy; 2025 كريبتو إنفست</p>
+        </div>
     </footer>
 
     <script src="script.js"></script>
