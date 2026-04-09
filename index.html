@@ -21,7 +21,7 @@
             </div>
             <ul class="nav-links" id="nav-links">
                 <li><a href="#hero">الرئيسية</a></li>
-                <li><a href="#packages">الباقات</a></li>
+                <li><a href="#packages">بوتات التداول</a></li>
                 <li><a href="#about">عن المنصة</a></li>
                 <li class="auth-btns">
                     <button class="btn btn-outline" id="login-nav-btn">دخول</button>
@@ -34,13 +34,24 @@
         </nav>
     </header>
 
+    <!-- شريط أسعار العملات -->
+    <div class="crypto-ticker">
+        <div class="ticker-content" id="ticker-content">
+            <span class="ticker-item">BTC/USDT <span class="price-up">$64,231.50 (+1.2%)</span></span>
+            <span class="ticker-item">ETH/USDT <span class="price-up">$3,452.10 (+0.8%)</span></span>
+            <span class="ticker-item">BNB/USDT <span class="price-down">$582.30 (-0.5%)</span></span>
+            <span class="ticker-item">SOL/USDT <span class="price-up">$142.75 (+2.4%)</span></span>
+            <span class="ticker-item">XRP/USDT <span class="price-down">$0.6124 (-0.2%)</span></span>
+        </div>
+    </div>
+
     <main>
         <!-- قسم الهيرو -->
         <section id="hero" class="hero">
             <div class="container hero-grid">
                 <div class="hero-text">
-                    <h1>استثمر في مستقبل <span>العملات الرقمية</span></h1>
-                    <p>منصة آمنة وموثوقة لتحقيق أرباح يومية تصل إلى 20% خلال 24 ساعة فقط. ابدأ رحلتك الاستثمارية اليوم.</p>
+                    <h1>تداول بذكاء مع <span>بوتات الكريبتو</span></h1>
+                    <p>فعل أقوى بوتات التداول بالذكاء الاصطناعي لتحقيق أرباح يومية متغيرة ومستقرة. ابدأ رحلتك الاستثمارية اليوم.</p>
                     <div class="hero-btns">
                         <button class="btn btn-primary btn-lg" id="hero-start-btn">ابدأ الاستثمار</button>
                         <button class="btn btn-secondary btn-lg">تعلم المزيد</button>
@@ -56,52 +67,55 @@
         <section id="packages" class="packages">
             <div class="container">
                 <div class="section-title">
-                    <h2>باقات الاستثمار</h2>
-                    <p>اختر الباقة المناسبة لك وابدأ في جني الأرباح خلال 24 ساعة</p>
+                    <h2>بوتات التداول الذكية</h2>
+                    <p>اختر البوت المناسب لرأس مالك واتركه يعمل بدلاً منك لتحقيق أرباح يومية متغيرة</p>
                 </div>
                 <div class="packages-grid">
-                    <!-- باقة فضية -->
+                    <!-- بوت مبتدئ -->
                     <div class="package-card">
                         <div class="package-header">
-                            <h3>الباقة الفضية</h3>
-                            <div class="price">5% <span>ربح</span></div>
+                            <i class="fas fa-robot robot-icon"></i>
+                            <h3>بوت الفهد (مبتدئ)</h3>
+                            <div class="price">3% - 7% <span>يومياً</span></div>
                         </div>
                         <ul class="package-features">
-                            <li><i class="fas fa-check"></i> استثمار من 100$ - 1000$</li>
-                            <li><i class="fas fa-check"></i> أرباح خلال 24 ساعة</li>
-                            <li><i class="fas fa-check"></i> دعم فني 24/7</li>
-                            <li><i class="fas fa-check"></i> سحب فوري</li>
+                            <li><i class="fas fa-check"></i> تفعيل من 100$ - 1000$</li>
+                            <li><i class="fas fa-check"></i> خوارزميات تداول آمنة</li>
+                            <li><i class="fas fa-check"></i> أرباح متغيرة كل 24 ساعة</li>
+                            <li><i class="fas fa-check"></i> دعم فني متاح</li>
                         </ul>
-                        <button class="btn btn-primary btn-full invest-btn" data-package="silver">اشترك الآن</button>
+                        <button class="btn btn-primary btn-full invest-btn" data-package="silver">تفعيل البوت</button>
                     </div>
-                    <!-- باقة ذهبية -->
+                    <!-- بوت متطور -->
                     <div class="package-card featured">
-                        <div class="badge">الأكثر شيوعاً</div>
+                        <div class="badge">الأكثر كفاءة</div>
                         <div class="package-header">
-                            <h3>الباقة الذهبية</h3>
-                            <div class="price">12% <span>ربح</span></div>
+                            <i class="fas fa-microchip robot-icon"></i>
+                            <h3>بوت الصقر (متطور)</h3>
+                            <div class="price">8% - 15% <span>يومياً</span></div>
                         </div>
                         <ul class="package-features">
-                            <li><i class="fas fa-check"></i> استثمار من 1000$ - 5000$</li>
-                            <li><i class="fas fa-check"></i> أرباح خلال 24 ساعة</li>
-                            <li><i class="fas fa-check"></i> مدير حساب خاص</li>
-                            <li><i class="fas fa-check"></i> سحب فوري</li>
+                            <li><i class="fas fa-check"></i> تفعيل من 1000$ - 5000$</li>
+                            <li><i class="fas fa-check"></i> تداول سكالبينج سريع</li>
+                            <li><i class="fas fa-check"></i> تحليل فني متقدم AI</li>
+                            <li><i class="fas fa-check"></i> سحب أرباح فوري</li>
                         </ul>
-                        <button class="btn btn-primary btn-full invest-btn" data-package="gold">اشترك الآن</button>
+                        <button class="btn btn-primary btn-full invest-btn" data-package="gold">تفعيل البوت</button>
                     </div>
-                    <!-- باقة VIP -->
+                    <!-- بوت VIP -->
                     <div class="package-card">
                         <div class="package-header">
-                            <h3>باقة VIP</h3>
-                            <div class="price">25% <span>ربح</span></div>
+                            <i class="fas fa-brain robot-icon"></i>
+                            <h3>بوت التنين (VIP)</h3>
+                            <div class="price">15% - 25% <span>يومياً</span></div>
                         </div>
                         <ul class="package-features">
-                            <li><i class="fas fa-check"></i> استثمار من 5000$ فأكثر</li>
-                            <li><i class="fas fa-check"></i> أرباح خلال 24 ساعة</li>
-                            <li><i class="fas fa-check"></i> توصيات حصرية</li>
-                            <li><i class="fas fa-check"></i> سحب فوري</li>
+                            <li><i class="fas fa-check"></i> تفعيل من 5000$ فأكثر</li>
+                            <li><i class="fas fa-check"></i> إدارة مخاطر ذكية</li>
+                            <li><i class="fas fa-check"></i> صفقات حصرية بعقود كبيرة</li>
+                            <li><i class="fas fa-check"></i> مدير محفظة خاص</li>
                         </ul>
-                        <button class="btn btn-primary btn-full invest-btn" data-package="vip">اشترك الآن</button>
+                        <button class="btn btn-primary btn-full invest-btn" data-package="vip">تفعيل البوت</button>
                     </div>
                 </div>
             </div>
@@ -193,11 +207,16 @@
                             <button class="wallet-tab" data-action="withdraw">سحب</button>
                         </div>
                         <div id="deposit-section" class="wallet-form active">
-                            <p>أدخل المبلغ المراد إيداعه في محفظتك</p>
-                            <div class="form-group">
-                                <input type="number" id="deposit-amount" placeholder="المبلغ بالدولار ($)">
+                            <p>قم بإرسال USDT إلى العنوان التالي عبر شبكة <strong>BNB Smart Chain (BEP20)</strong></p>
+                            <div class="address-box">
+                                <code id="deposit-address">0xE572d8c1a4917afbb76c479c7a815587f3412E18</code>
+                                <button class="copy-addr" onclick="copyAddress()"><i class="fas fa-copy"></i></button>
                             </div>
-                            <button class="btn btn-primary btn-full" id="confirm-deposit">تأكيد الإيداع</button>
+                            <p class="small text-muted">بعد الإرسال، أدخل المبلغ هنا ليتم إضافته لمحفظتك بعد التأكيد</p>
+                            <div class="form-group">
+                                <input type="number" id="deposit-amount" placeholder="المبلغ المودع بالدولار ($)">
+                            </div>
+                            <button class="btn btn-primary btn-full" id="confirm-deposit">تأكيد عملية الإيداع</button>
                         </div>
                         <div id="withdraw-section" class="wallet-form">
                             <p>أدخل المبلغ المراد سحبه إلى حسابك</p>
@@ -221,7 +240,7 @@
                     <h3>استثماراتك النشطة</h3>
                     <div class="investments-grid" id="active-investments-list">
                         <!-- ستظهر الاستثمارات النشطة هنا -->
-                        <p class="empty-msg">ليس لديك استثمارات نشطة حالياً. اختر باقة وابدأ الآن!</p>
+                    <p class="empty-msg">ليس لديك بوتات نشطة حالياً. اختر بوت وابدأ جني الأرباح!</p>
                     </div>
                 </div>
             </div>
