@@ -3,349 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>كريبتو إنفست | منصة استثمار العملات الرقمية</title>
+    <title>لعبة مع الأصدقاء | أسئلة لتعميق العلاقات</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- التنبيهات -->
-    <div id="notification-container"></div>
-
-    <!-- الهيدر -->
-    <header>
-        <nav class="container">
-            <div class="logo">
-                <i class="fas fa-chart-line"></i>
-                <span>كريبتو<span>إنفست</span></span>
+    <div id="app-container">
+        <!-- شاشة البداية -->
+        <section id="splash-screen" class="screen active">
+            <div class="hero-content">
+                <div class="logo-animation">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h1>مع الأصدقاء</h1>
+                <p>اكتشف أصدقاءك بعمق من خلال مجموعة مختارة من الأسئلة الملهمة</p>
+                <button id="start-game-btn" class="btn btn-primary btn-lg">
+                    ابدأ اللعبة <i class="fas fa-play"></i>
+                </button>
             </div>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#hero">الرئيسية</a></li>
-                <li><a href="#packages">بوتات التداول</a></li>
-                <li><a href="#about">عن المنصة</a></li>
-                <li class="auth-btns">
-                    <button class="btn btn-outline" id="login-nav-btn">دخول</button>
-                    <button class="btn btn-primary" id="register-nav-btn">ابدأ الآن</button>
-                </li>
-            </ul>
-            <div class="menu-toggle" id="mobile-menu">
-                <i class="fas fa-bars"></i>
-            </div>
-        </nav>
-    </header>
+        </section>
 
-    <!-- شريط أسعار العملات -->
-    <div class="crypto-ticker">
-        <div class="ticker-content" id="ticker-content">
-            <span class="ticker-item">BTC/USDT <span class="price-up">$64,231.50 (+1.2%)</span></span>
-            <span class="ticker-item">ETH/USDT <span class="price-up">$3,452.10 (+0.8%)</span></span>
-            <span class="ticker-item">BNB/USDT <span class="price-down">$582.30 (-0.5%)</span></span>
-            <span class="ticker-item">SOL/USDT <span class="price-up">$142.75 (+2.4%)</span></span>
-            <span class="ticker-item">XRP/USDT <span class="price-down">$0.6124 (-0.2%)</span></span>
-        </div>
+        <!-- شاشة اختيار الفئات -->
+        <section id="category-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-btn"><i class="fas fa-chevron-right"></i></button>
+                <h2>اختر الفئة</h2>
+            </header>
+            <div class="category-grid">
+                <div class="category-card" data-category="personality">
+                    <i class="fas fa-user-circle"></i>
+                    <span>الشخصية</span>
+                </div>
+                <div class="category-card" data-category="ambitions">
+                    <i class="fas fa-rocket"></i>
+                    <span>الطموحات</span>
+                </div>
+                <div class="category-card" data-category="relationships">
+                    <i class="fas fa-heart"></i>
+                    <span>العلاقات</span>
+                </div>
+                <div class="category-card" data-category="experiences">
+                    <i class="fas fa-history"></i>
+                    <span>التجارب</span>
+                </div>
+                <div class="category-card" data-category="opinions">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>الآراء</span>
+                </div>
+                <div class="category-card featured" data-category="all">
+                    <i class="fas fa-random"></i>
+                    <span>مختلط</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- شاشة اللعب -->
+        <section id="game-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-btn"><i class="fas fa-chevron-right"></i></button>
+                <h2 id="current-category-name">الشخصية</h2>
+                <div class="question-counter"><span id="current-count">0</span>/<span id="total-count">--</span></div>
+            </header>
+
+            <div class="game-content">
+                <div class="card-container">
+                    <div id="question-card" class="card">
+                        <div class="card-inner">
+                            <p id="question-text">اضغط على "السؤال التالي" للبدء</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <button id="next-question-btn" class="btn btn-primary btn-full btn-lg">
+                        السؤال التالي <i class="fas fa-forward"></i>
+                    </button>
+                    <button id="reset-category-btn" class="btn btn-outline btn-full">
+                        إعادة الفئة <i class="fas fa-undo"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
     </div>
 
-    <main>
-        <!-- قسم الهيرو -->
-        <!-- شريط أخبار المنصة -->
-        <div class="news-bar">
-            <div class="container">
-                <i class="fas fa-bullhorn"></i>
-                <marquee behavior="scroll" direction="right">عزيزي المستخدم: لا تشارك كلمة مرورك مع أحد - المنصة غير مسؤولة عن ضياع المحفظة | تم إضافة بوت "التنين" الجديد بأرباح تصل إلى 25% | نظام الإحالة متاح الآن بعمولات تصل إلى 10%</marquee>
-            </div>
-        </div>
-
-        <section id="hero" class="hero">
-            <div class="container hero-grid">
-                <div class="hero-text">
-                    <h1>تداول بذكاء مع <span>بوتات الكريبتو</span></h1>
-                    <p>فعل أقوى بوتات التداول بالذكاء الاصطناعي لتحقيق أرباح يومية متغيرة ومستقرة. ابدأ رحلتك الاستثمارية اليوم.</p>
-                    <div class="hero-btns">
-                        <button class="btn btn-primary btn-lg" id="hero-start-btn">ابدأ الاستثمار</button>
-                        <button class="btn btn-secondary btn-lg">تعلم المزيد</button>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <img src="https://img.freepik.com/free-vector/cryptocurrency-bitcoin-golden-coin-stack-with-growth-chart-trading-investment-concept_1150-51151.jpg" alt="Crypto Investment">
-                </div>
-            </div>
-        </section>
-
-        <!-- نظرة على السوق -->
-        <section id="market" class="market-overview">
-            <div class="container">
-                <div class="section-title">
-                    <h2>نظرة مباشرة على السوق</h2>
-                </div>
-                <div class="market-table-container">
-                    <table class="market-table">
-                        <thead>
-                            <tr>
-                                <th>العملة</th>
-                                <th>السعر</th>
-                                <th>التغير (24س)</th>
-                                <th>حجم التداول</th>
-                            </tr>
-                        </thead>
-                        <tbody id="market-body">
-                            <!-- سيتم التعبئة بواسطة JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم الباقات -->
-        <section id="packages" class="packages">
-            <div class="container">
-                <div class="section-title">
-                    <h2>بوتات التداول الذكية</h2>
-                    <p>اختر البوت المناسب لرأس مالك واتركه يعمل بدلاً منك لتحقيق أرباح يومية متغيرة</p>
-                </div>
-                <div class="packages-grid">
-                    <!-- بوت مبتدئ -->
-                    <div class="package-card">
-                        <div class="package-header">
-                            <i class="fas fa-robot robot-icon"></i>
-                            <h3>بوت الفهد (مبتدئ)</h3>
-                            <div class="price">3% - 7% <span>يومياً</span></div>
-                        </div>
-                        <ul class="package-features">
-                            <li><i class="fas fa-check"></i> تفعيل من 100$ - 1000$</li>
-                            <li><i class="fas fa-check"></i> خوارزميات تداول آمنة</li>
-                            <li><i class="fas fa-check"></i> أرباح متغيرة كل 24 ساعة</li>
-                            <li><i class="fas fa-check"></i> دعم فني متاح</li>
-                        </ul>
-                        <button class="btn btn-primary btn-full invest-btn" data-package="silver">تفعيل البوت</button>
-                    </div>
-                    <!-- بوت متطور -->
-                    <div class="package-card featured">
-                        <div class="badge">الأكثر كفاءة</div>
-                        <div class="package-header">
-                            <i class="fas fa-microchip robot-icon"></i>
-                            <h3>بوت الصقر (متطور)</h3>
-                            <div class="price">8% - 15% <span>يومياً</span></div>
-                        </div>
-                        <ul class="package-features">
-                            <li><i class="fas fa-check"></i> تفعيل من 1000$ - 5000$</li>
-                            <li><i class="fas fa-check"></i> تداول سكالبينج سريع</li>
-                            <li><i class="fas fa-check"></i> تحليل فني متقدم AI</li>
-                            <li><i class="fas fa-check"></i> سحب أرباح فوري</li>
-                        </ul>
-                        <button class="btn btn-primary btn-full invest-btn" data-package="gold">تفعيل البوت</button>
-                    </div>
-                    <!-- بوت VIP -->
-                    <div class="package-card">
-                        <div class="package-header">
-                            <i class="fas fa-brain robot-icon"></i>
-                            <h3>بوت التنين (VIP)</h3>
-                            <div class="price">15% - 25% <span>يومياً</span></div>
-                        </div>
-                        <ul class="package-features">
-                            <li><i class="fas fa-check"></i> تفعيل من 5000$ فأكثر</li>
-                            <li><i class="fas fa-check"></i> إدارة مخاطر ذكية</li>
-                            <li><i class="fas fa-check"></i> صفقات حصرية بعقود كبيرة</li>
-                            <li><i class="fas fa-check"></i> مدير محفظة خاص</li>
-                        </ul>
-                        <button class="btn btn-primary btn-full invest-btn" data-package="vip">تفعيل البوت</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- قسم التسجيل والدخول (مودال) -->
-        <div id="auth-modal" class="modal">
-            <div class="modal-content">
-                <span class="close-modal">&times;</span>
-                <div class="auth-tabs">
-                    <button class="tab-btn active" data-tab="login">دخول</button>
-                    <button class="tab-btn" data-tab="register">حساب جديد</button>
-                </div>
-
-                <div id="login-form" class="auth-form active">
-                    <h3>تسجيل الدخول</h3>
-                    <form>
-                        <div class="form-group">
-                            <label>البريد الإلكتروني</label>
-                            <input type="email" id="login-email" required placeholder="example@mail.com">
-                        </div>
-                        <div class="form-group">
-                            <label>كلمة المرور</label>
-                            <input type="password" id="login-password" required placeholder="********">
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full">دخول</button>
-                    </form>
-                </div>
-
-                <div id="register-form" class="auth-form">
-                    <h3>إنشاء حساب جديد</h3>
-                    <form>
-                        <div class="form-group">
-                            <label>الاسم الكامل</label>
-                            <input type="text" id="reg-name" required placeholder="أدخل اسمك الكامل">
-                        </div>
-                        <div class="form-group">
-                            <label>البريد الإلكتروني</label>
-                            <input type="email" id="reg-email" required placeholder="example@mail.com">
-                        </div>
-                        <div class="form-group">
-                            <label>كلمة المرور</label>
-                            <input type="password" id="reg-password" required placeholder="********">
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full">إنشاء الحساب</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <!-- قسم الداشبورد -->
-        <section id="dashboard" class="dashboard" style="display: none;">
-            <div class="container">
-                <div class="dashboard-header">
-                    <h2>مرحباً، <span id="user-display-name">المستخدم</span></h2>
-                    <button class="btn btn-outline" id="logout-btn">خروج</button>
-                </div>
-
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <i class="fas fa-wallet"></i>
-                        <div class="stat-info">
-                            <span>الرصيد الكلي</span>
-                            <h3 id="total-balance">$0.00</h3>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <i class="fas fa-coins"></i>
-                        <div class="stat-info">
-                            <span>الأرباح</span>
-                            <h3 id="total-profits" class="text-success">$0.00</h3>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <i class="fas fa-clock"></i>
-                        <div class="stat-info">
-                            <span>استثمارات نشطة</span>
-                            <h3 id="active-investments">0</h3>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="dashboard-grid">
-                    <!-- محفظة العملات -->
-                    <div class="dashboard-card">
-                        <h3>العمليات المالية</h3>
-                        <div class="wallet-tabs">
-                            <button class="wallet-tab active" data-action="deposit">إيداع</button>
-                            <button class="wallet-tab" data-action="withdraw">سحب</button>
-                        </div>
-                        <div id="deposit-section" class="wallet-form active">
-                            <p>قم بإرسال USDT إلى العنوان التالي عبر شبكة <strong>BNB Smart Chain (BEP20)</strong></p>
-                            <div class="address-box">
-                                <code id="deposit-address">0xE572d8c1a4917afbb76c479c7a815587f3412E18</code>
-                                <button class="copy-addr" onclick="copyAddress()"><i class="fas fa-copy"></i></button>
-                            </div>
-                            <p class="small text-muted">بعد الإرسال، أدخل المبلغ هنا ليتم إضافته لمحفظتك بعد التأكيد</p>
-                            <div class="form-group">
-                                <input type="number" id="deposit-amount" placeholder="المبلغ المودع بالدولار ($)">
-                            </div>
-                            <button class="btn btn-primary btn-full" id="confirm-deposit">تأكيد عملية الإيداع</button>
-                        </div>
-                        <div id="withdraw-section" class="wallet-form">
-                            <p>أدخل المبلغ المراد سحبه إلى حسابك</p>
-                            <div class="form-group">
-                                <input type="number" id="withdraw-amount" placeholder="المبلغ بالدولار ($)">
-                            </div>
-                            <button class="btn btn-secondary btn-full" id="confirm-withdraw">تأكيد السحب</button>
-                        </div>
-                    </div>
-
-                    <!-- تاريخ العمليات -->
-                    <div class="dashboard-card">
-                        <h3>تاريخ العمليات</h3>
-                        <div class="transactions-list" id="transactions-list">
-                            <p class="empty-msg">لا توجد عمليات بعد</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="active-investments-section">
-                    <h3>استثماراتك النشطة</h3>
-                    <div class="investments-grid" id="active-investments-list">
-                        <!-- ستظهر الاستثمارات النشطة هنا -->
-                    <p class="empty-msg">ليس لديك بوتات نشطة حالياً. اختر بوت وابدأ جني الأرباح!</p>
-                    </div>
-                </div>
-
-                <div class="dashboard-grid">
-                    <!-- نظام الإحالة -->
-                    <div class="dashboard-card referral-card">
-                        <h3><i class="fas fa-users"></i> نظام الإحالة</h3>
-                        <p>ادعُ أصدقاءك واحصل على عمولة 10% من أرباحهم</p>
-                        <div class="referral-box">
-                            <code id="referral-link">https://cryptoinvest.com/ref/user123</code>
-                            <button class="btn btn-outline small-btn" onclick="copyReferral()"><i class="fas fa-copy"></i></button>
-                        </div>
-                        <div class="referral-stats">
-                            <div class="ref-stat"><span>إجمالي الإحالات:</span> <strong id="ref-count">0</strong></div>
-                            <div class="ref-stat"><span>أرباح الإحالة:</span> <strong id="ref-earnings">$0.00</strong></div>
-                        </div>
-                    </div>
-
-                    <!-- الأمان -->
-                    <div class="dashboard-card security-card">
-                        <h3><i class="fas fa-shield-alt"></i> مركز الأمان</h3>
-                        <div class="security-item">
-                            <span>المصادقة الثنائية (2FA)</span>
-                            <button class="btn btn-outline btn-sm">تفعيل</button>
-                        </div>
-                        <div class="security-item">
-                            <span>التحقق من الهوية (KYC)</span>
-                            <span class="badge badge-warning">غير مكتمل</span>
-                        </div>
-                        <div class="security-item">
-                            <span>سجل النشاط</span>
-                            <a href="#" class="link">عرض</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- زر الدعم المباشر -->
-    <div class="support-widget" id="support-widget">
-        <i class="fas fa-comments"></i>
+    <!-- شاشة التحميل -->
+    <div id="loader" class="loader-overlay" style="display: none;">
+        <div class="spinner"></div>
     </div>
-
-        <div class="container footer-grid">
-            <div class="footer-info">
-                <div class="logo">
-                    <i class="fas fa-chart-line"></i>
-                    <span>كريبتو<span>إنفست</span></span>
-                </div>
-                <p>المنصة الرائدة في استثمار العملات الرقمية وتحقيق عوائد مجزية بطريقة آمنة وسهلة.</p>
-            </div>
-            <div class="footer-links">
-                <h4>روابط سريعة</h4>
-                <ul>
-                    <li><a href="#">الأسئلة الشائعة</a></li>
-                    <li><a href="#">سياسة الخصوصية</a></li>
-                    <li><a href="#">شروط الاستخدام</a></li>
-                </ul>
-            </div>
-            <div class="footer-social">
-                <h4>تابعنا</h4>
-                <div class="social-icons">
-                    <a href="#"><i class="fab fa-telegram"></i></a>
-                    <a href="#"><i class="fab fa-twitter"></i></a>
-                    <a href="#"><i class="fab fa-facebook"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>جميع الحقوق محفوظة &copy; 2025 كريبتو إنفست</p>
-        </div>
-    </footer>
 
     <script src="script.js"></script>
 </body>
