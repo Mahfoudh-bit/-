@@ -135,6 +135,9 @@ function updateUI() {
         document.getElementById('total-profits').textContent = `$${currentUser.profits.toFixed(2)}`;
         document.getElementById('active-investments').textContent = currentUser.investments.filter(i => i.status === 'active').length;
 
+        // تحديث رابط الإحالة
+        document.getElementById('referral-link').textContent = `https://cryptoinvest.com/ref/${currentUser.id}`;
+
         dashboardSection.style.display = 'block';
         heroSection.style.display = 'none';
         packagesSection.querySelector('.section-title h2').textContent = 'فعل البوت الآن';
@@ -167,7 +170,7 @@ walletTabs.forEach(tab => {
     });
 });
 
-// إيداع
+// إيداع (تعديل: الإيداع يكون قيد المراجعة أولاً)
 document.getElementById('confirm-deposit').addEventListener('click', () => {
     const amount = parseFloat(document.getElementById('deposit-amount').value);
     if (isNaN(amount) || amount <= 0) {
@@ -175,17 +178,17 @@ document.getElementById('confirm-deposit').addEventListener('click', () => {
         return;
     }
 
-    currentUser.balance += amount;
+    // لا نقوم بإضافة الرصيد فوراً، بل نضيف العملية كـ "قيد المراجعة"
     currentUser.transactions.unshift({
         type: 'إيداع (USDT-BSC)',
         amount,
         date: new Date().toLocaleString('ar-EG'),
-        status: 'مكتمل'
+        status: 'قيد المراجعة'
     });
 
     saveAndUpdate();
     document.getElementById('deposit-amount').value = '';
-    showNotification(`تم إيداع $${amount} بنجاح`, 'success');
+    showNotification('تم إرسال طلب الإيداع. سيتم إضافة الرصيد بعد تأكيد التحويل من قبل الإدارة.', 'info');
 });
 
 // سحب
@@ -334,13 +337,21 @@ function renderTransactions() {
         <div class="transaction-item">
             <div class="transaction-info">
                 <h4>${t.type}</h4>
+                <div class="status-badge ${getStatusClass(t.status)}">${t.status}</div>
                 <span>${t.date}</span>
             </div>
-            <div class="transaction-amount ${t.amount >= 0 ? 'text-success' : ''}">
+            <div class="transaction-amount ${t.amount >= 0 && t.status === 'مكتمل' ? 'text-success' : ''}">
                 ${t.amount >= 0 ? '+' : ''}${t.amount.toFixed(2)}$
             </div>
         </div>
     `).join('');
+}
+
+function getStatusClass(status) {
+    if (status === 'مكتمل') return 'status-completed';
+    if (status === 'قيد المراجعة') return 'status-pending';
+    if (status === 'نشط') return 'status-active';
+    return '';
 }
 
 function renderInvestments() {
@@ -388,6 +399,13 @@ function copyAddress() {
     });
 }
 
+function copyReferral() {
+    const link = document.getElementById('referral-link').textContent;
+    navigator.clipboard.writeText(link).then(() => {
+        showNotification('تم نسخ رابط الإحالة بنجاح', 'success');
+    });
+}
+
 // تحديث أسعار العملات بشكل عشوائي للجمالية
 function updateTicker() {
     const tickerItems = document.querySelectorAll('.ticker-item');
@@ -409,6 +427,38 @@ function updateTicker() {
     });
 }
 setInterval(updateTicker, 3000);
+
+// تحديث جدول السوق
+function updateMarketTable() {
+    const marketBody = document.getElementById('market-body');
+    const coins = [
+        { name: 'Bitcoin', symbol: 'BTC', price: 64231.50, vol: '32.1B' },
+        { name: 'Ethereum', symbol: 'ETH', price: 3452.10, vol: '18.4B' },
+        { name: 'BNB', symbol: 'BNB', price: 582.30, vol: '2.5B' },
+        { name: 'Solana', symbol: 'SOL', price: 142.75, vol: '4.1B' },
+        { name: 'Cardano', symbol: 'ADA', price: 0.452, vol: '1.2B' }
+    ];
+
+    marketBody.innerHTML = coins.map(coin => {
+        const change = (Math.random() * 10 - 5).toFixed(2);
+        const changeClass = change >= 0 ? 'price-up' : 'price-down';
+        return `
+            <tr>
+                <td><div class="coin-cell"><strong>${coin.symbol}</strong> <span>${coin.name}</span></div></td>
+                <td>$${coin.price.toLocaleString()}</td>
+                <td class="${changeClass}">${change}%</td>
+                <td>$${coin.vol}</td>
+            </tr>
+        `;
+    }).join('');
+}
+updateMarketTable();
+setInterval(updateMarketTable, 10000);
+
+// الدعم المباشر
+document.getElementById('support-widget').addEventListener('click', () => {
+    showNotification('جاري الاتصال بقسم الدعم الفني... يرجى الانتظار.', 'info');
+});
 
 // قائمة الموبايل
 const mobileMenu = document.getElementById('mobile-menu');

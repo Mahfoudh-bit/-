@@ -47,6 +47,14 @@
 
     <main>
         <!-- قسم الهيرو -->
+        <!-- شريط أخبار المنصة -->
+        <div class="news-bar">
+            <div class="container">
+                <i class="fas fa-bullhorn"></i>
+                <marquee behavior="scroll" direction="right">عزيزي المستخدم: لا تشارك كلمة مرورك مع أحد - المنصة غير مسؤولة عن ضياع المحفظة | تم إضافة بوت "التنين" الجديد بأرباح تصل إلى 25% | نظام الإحالة متاح الآن بعمولات تصل إلى 10%</marquee>
+            </div>
+        </div>
+
         <section id="hero" class="hero">
             <div class="container hero-grid">
                 <div class="hero-text">
@@ -59,6 +67,30 @@
                 </div>
                 <div class="hero-image">
                     <img src="https://img.freepik.com/free-vector/cryptocurrency-bitcoin-golden-coin-stack-with-growth-chart-trading-investment-concept_1150-51151.jpg" alt="Crypto Investment">
+                </div>
+            </div>
+        </section>
+
+        <!-- نظرة على السوق -->
+        <section id="market" class="market-overview">
+            <div class="container">
+                <div class="section-title">
+                    <h2>نظرة مباشرة على السوق</h2>
+                </div>
+                <div class="market-table-container">
+                    <table class="market-table">
+                        <thead>
+                            <tr>
+                                <th>العملة</th>
+                                <th>السعر</th>
+                                <th>التغير (24س)</th>
+                                <th>حجم التداول</th>
+                            </tr>
+                        </thead>
+                        <tbody id="market-body">
+                            <!-- سيتم التعبئة بواسطة JS -->
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
@@ -243,11 +275,48 @@
                     <p class="empty-msg">ليس لديك بوتات نشطة حالياً. اختر بوت وابدأ جني الأرباح!</p>
                     </div>
                 </div>
+
+                <div class="dashboard-grid">
+                    <!-- نظام الإحالة -->
+                    <div class="dashboard-card referral-card">
+                        <h3><i class="fas fa-users"></i> نظام الإحالة</h3>
+                        <p>ادعُ أصدقاءك واحصل على عمولة 10% من أرباحهم</p>
+                        <div class="referral-box">
+                            <code id="referral-link">https://cryptoinvest.com/ref/user123</code>
+                            <button class="btn btn-outline small-btn" onclick="copyReferral()"><i class="fas fa-copy"></i></button>
+                        </div>
+                        <div class="referral-stats">
+                            <div class="ref-stat"><span>إجمالي الإحالات:</span> <strong id="ref-count">0</strong></div>
+                            <div class="ref-stat"><span>أرباح الإحالة:</span> <strong id="ref-earnings">$0.00</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- الأمان -->
+                    <div class="dashboard-card security-card">
+                        <h3><i class="fas fa-shield-alt"></i> مركز الأمان</h3>
+                        <div class="security-item">
+                            <span>المصادقة الثنائية (2FA)</span>
+                            <button class="btn btn-outline btn-sm">تفعيل</button>
+                        </div>
+                        <div class="security-item">
+                            <span>التحقق من الهوية (KYC)</span>
+                            <span class="badge badge-warning">غير مكتمل</span>
+                        </div>
+                        <div class="security-item">
+                            <span>سجل النشاط</span>
+                            <a href="#" class="link">عرض</a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer>
+    <!-- زر الدعم المباشر -->
+    <div class="support-widget" id="support-widget">
+        <i class="fas fa-comments"></i>
+    </div>
+
         <div class="container footer-grid">
             <div class="footer-info">
                 <div class="logo">
