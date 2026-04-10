@@ -124,6 +124,138 @@ body {
 .price-up { color: var(--success); }
 .price-down { color: var(--danger); }
 
+/* شريط الأخبار */
+.news-bar {
+    background-color: #1e293b;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    color: var(--primary-color);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.news-bar .container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* نظرة على السوق */
+.market-overview {
+    padding: 60px 0;
+}
+
+.market-table-container {
+    background-color: var(--bg-card);
+    border-radius: 15px;
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.market-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+}
+
+.market-table th, .market-table td {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.market-table th {
+    color: var(--text-muted);
+    font-weight: 500;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.coin-cell {
+    display: flex;
+    flex-direction: column;
+}
+
+.coin-cell span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* حالات العمليات */
+.status-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.status-completed { background-color: rgba(16, 185, 129, 0.1); color: var(--success); }
+.status-pending { background-color: rgba(245, 158, 11, 0.1); color: var(--secondary-color); }
+.status-active { background-color: rgba(6, 182, 212, 0.1); color: var(--primary-color); }
+
+/* نظام الإحالة */
+.referral-box {
+    background-color: var(--bg-dark);
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.referral-box code {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    word-break: break-all;
+}
+
+.referral-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+/* مركز الأمان */
+.security-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.security-item .badge {
+    position: static;
+    font-size: 0.7rem;
+}
+
+.badge-warning { background-color: var(--secondary-dark); }
+
+/* الدعم المباشر */
+.support-widget {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--white);
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(6, 182, 212, 0.4);
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.support-widget:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
 /* الهيدر */
 header {
     background-color: rgba(15, 23, 42, 0.9);
