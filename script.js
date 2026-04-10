@@ -1,500 +1,205 @@
-// حالة التطبيق
-let currentUser = null;
-let users = JSON.parse(localStorage.getItem('crypto_users')) || [];
-
-// عناصر الواجهة
-const authModal = document.getElementById('auth-modal');
-const loginForm = document.getElementById('login-form');
-const registerForm = document.getElementById('register-form');
-const tabBtns = document.querySelectorAll('.tab-btn');
-const authForms = document.querySelectorAll('.auth-form');
-const navLinks = document.getElementById('nav-links');
-const heroSection = document.getElementById('hero');
-const packagesSection = document.getElementById('packages');
-const dashboardSection = document.getElementById('dashboard');
-
-// دوال مساعدة للتنبيهات
-function showNotification(message, type = 'info') {
-    const container = document.getElementById('notification-container');
-    const notification = document.createElement('div');
-    notification.className = `notification ${type}`;
-    notification.textContent = message;
-    container.appendChild(notification);
-
-    setTimeout(() => {
-        notification.style.opacity = '0';
-        setTimeout(() => notification.remove(), 300);
-    }, 3000);
-}
-
-// تبديل التبويبات في المودال
-tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        tabBtns.forEach(b => b.classList.remove('active'));
-        authForms.forEach(f => f.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(`${btn.dataset.tab}-form`).classList.add('active');
-    });
-});
-
-// فتح وإغلاق المودال
-document.getElementById('login-nav-btn').addEventListener('click', () => {
-    authModal.style.display = 'block';
-    document.querySelector('[data-tab="login"]').click();
-});
-
-document.getElementById('register-nav-btn').addEventListener('click', () => {
-    authModal.style.display = 'block';
-    document.querySelector('[data-tab="register"]').click();
-});
-
-document.getElementById('hero-start-btn').addEventListener('click', () => {
-    if (currentUser) {
-        window.scrollTo({ top: dashboardSection.offsetTop - 80, behavior: 'smooth' });
-    } else {
-        authModal.style.display = 'block';
-        document.querySelector('[data-tab="register"]').click();
-    }
-});
-
-document.querySelector('.close-modal').addEventListener('click', () => {
-    authModal.style.display = 'none';
-});
-
-window.onclick = (event) => {
-    if (event.target == authModal) {
-        authModal.style.display = 'none';
-    }
-};
-
-// إنشاء حساب جديد
-registerForm.querySelector('form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('reg-name').value;
-    const email = document.getElementById('reg-email').value;
-    const password = document.getElementById('reg-password').value;
-
-    if (users.find(u => u.email === email)) {
-        showNotification('البريد الإلكتروني مستخدم بالفعل', 'danger');
-        return;
-    }
-
-    const newUser = {
-        id: Date.now(),
-        name,
-        email,
-        password,
-        balance: 0,
-        profits: 0,
-        transactions: [],
-        investments: []
+document.addEventListener('DOMContentLoaded', () => {
+    // بيانات المصارعين
+    const wrestlers = {
+        falcon: { name: 'صقر الصحراء', health: 100, power: 15, speed: 25, icon: 'fa-dove' },
+        ghoul: { name: 'الغول', health: 140, power: 25, speed: 10, icon: 'fa-skull' },
+        tiger: { name: 'النمر', health: 120, power: 20, speed: 18, icon: 'fa-cat' }
     };
 
-    users.push(newUser);
-    localStorage.setItem('crypto_users', JSON.stringify(users));
-    loginUser(newUser);
-    showNotification('تم إنشاء الحساب بنجاح', 'success');
-    authModal.style.display = 'none';
-});
+    // حالة اللعبة
+    let gameState = {
+        player: null,
+        enemy: null,
+        isPlayerTurn: true,
+        playerBlocking: false,
+        enemyBlocking: false
+    };
 
-// تسجيل الدخول
-loginForm.querySelector('form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const email = document.getElementById('login-email').value;
-    const password = document.getElementById('login-password').value;
+    // عناصر الواجهة
+    const screens = {
+        splash: document.getElementById('splash-screen'),
+        selection: document.getElementById('selection-screen'),
+        arena: document.getElementById('arena-screen'),
+        result: document.getElementById('result-screen')
+    };
 
-    const user = users.find(u => u.email === email && u.password === password);
+    const charCards = document.querySelectorAll('.char-card');
+    const confirmBtn = document.getElementById('confirm-selection');
+    const actionBtns = document.querySelectorAll('.action-btn');
+    const combatLog = document.getElementById('combat-log');
 
-    if (user) {
-        loginUser(user);
-        showNotification('تم تسجيل الدخول بنجاح', 'success');
-        authModal.style.display = 'none';
-    } else {
-        showNotification('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'danger');
-    }
-});
-
-// تسجيل الخروج
-document.getElementById('logout-btn').addEventListener('click', () => {
-    currentUser = null;
-    localStorage.removeItem('crypto_current_user');
-    updateUI();
-    showNotification('تم تسجيل الخروج');
-});
-
-function loginUser(user) {
-    currentUser = user;
-    localStorage.setItem('crypto_current_user', JSON.stringify(user));
-    updateUI();
-}
-
-function updateUI() {
-    if (currentUser) {
-        document.getElementById('user-display-name').textContent = currentUser.name;
-        document.getElementById('total-balance').textContent = `$${currentUser.balance.toFixed(2)}`;
-        document.getElementById('total-profits').textContent = `$${currentUser.profits.toFixed(2)}`;
-        document.getElementById('active-investments').textContent = currentUser.investments.filter(i => i.status === 'active').length;
-
-        // تحديث رابط الإحالة
-        document.getElementById('referral-link').textContent = `https://cryptoinvest.com/ref/${currentUser.id}`;
-
-        dashboardSection.style.display = 'block';
-        heroSection.style.display = 'none';
-        packagesSection.querySelector('.section-title h2').textContent = 'فعل البوت الآن';
-
-        document.getElementById('login-nav-btn').style.display = 'none';
-        document.getElementById('register-nav-btn').style.display = 'none';
-
-        renderTransactions();
-        renderInvestments();
-    } else {
-        dashboardSection.style.display = 'none';
-        heroSection.style.display = 'block';
-        packagesSection.querySelector('.section-title h2').textContent = 'بوتات التداول الذكية';
-
-        document.getElementById('login-nav-btn').style.display = 'block';
-        document.getElementById('register-nav-btn').style.display = 'block';
-    }
-}
-
-// إدارة المحفظة
-const walletTabs = document.querySelectorAll('.wallet-tab');
-const walletForms = document.querySelectorAll('.wallet-form');
-
-walletTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-        walletTabs.forEach(t => t.classList.remove('active'));
-        walletForms.forEach(f => f.classList.remove('active'));
-        tab.classList.add('active');
-        document.getElementById(`${tab.dataset.action}-section`).classList.add('active');
-    });
-});
-
-// إيداع (تعديل: الإيداع يكون قيد المراجعة أولاً)
-document.getElementById('confirm-deposit').addEventListener('click', () => {
-    const amount = parseFloat(document.getElementById('deposit-amount').value);
-    if (isNaN(amount) || amount <= 0) {
-        showNotification('الرجاء إدخال مبلغ صحيح', 'danger');
-        return;
+    // التنقل بين الشاشات
+    function showScreen(screenId) {
+        Object.values(screens).forEach(s => s.classList.remove('active'));
+        screens[screenId].classList.add('active');
     }
 
-    // لا نقوم بإضافة الرصيد فوراً، بل نضيف العملية كـ "قيد المراجعة"
-    currentUser.transactions.unshift({
-        type: 'إيداع (USDT-BSC)',
-        amount,
-        date: new Date().toLocaleString('ar-EG'),
-        status: 'قيد المراجعة'
-    });
+    // شاشة البداية
+    document.getElementById('start-btn').addEventListener('click', () => showScreen('selection'));
 
-    saveAndUpdate();
-    document.getElementById('deposit-amount').value = '';
-    showNotification('تم إرسال طلب الإيداع. سيتم إضافة الرصيد بعد تأكيد التحويل من قبل الإدارة.', 'info');
-});
-
-// سحب
-document.getElementById('confirm-withdraw').addEventListener('click', () => {
-    const amount = parseFloat(document.getElementById('withdraw-amount').value);
-    if (isNaN(amount) || amount <= 0) {
-        showNotification('الرجاء إدخال مبلغ صحيح', 'danger');
-        return;
-    }
-
-    if (amount > currentUser.balance) {
-        showNotification('رصيدك غير كافٍ', 'danger');
-        return;
-    }
-
-    currentUser.balance -= amount;
-    currentUser.transactions.unshift({
-        type: 'سحب',
-        amount: -amount,
-        date: new Date().toLocaleString('ar-EG'),
-        status: 'مكتمل'
-    });
-
-    saveAndUpdate();
-    document.getElementById('withdraw-amount').value = '';
-    showNotification(`تم طلب سحب $${amount} بنجاح`, 'success');
-});
-
-// الاستثمار (تفعيل البوتات)
-const investBtns = document.querySelectorAll('.invest-btn');
-const packageData = {
-    silver: { name: 'الفهد (مبتدئ)', min: 100, max: 1000, minProfit: 0.03, maxProfit: 0.07 },
-    gold: { name: 'الصقر (متطور)', min: 1000, max: 5000, minProfit: 0.08, maxProfit: 0.15 },
-    vip: { name: 'التنين (VIP)', min: 5000, max: Infinity, minProfit: 0.15, maxProfit: 0.25 }
-};
-
-investBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        if (!currentUser) {
-            authModal.style.display = 'block';
-            document.querySelector('[data-tab="register"]').click();
-            return;
-        }
-
-        const pkgKey = btn.dataset.package;
-        const pkg = packageData[pkgKey];
-
-        const amount = prompt(`أدخل مبلغ تفعيل بوت ${pkg.name} (الأدنى $${pkg.min}):`);
-        const investAmount = parseFloat(amount);
-
-        if (isNaN(investAmount) || investAmount < pkg.min) {
-            showNotification(`أقل مبلغ لتفعيل هذا البوت هو $${pkg.min}`, 'danger');
-            return;
-        }
-
-        if (investAmount > currentUser.balance) {
-            showNotification('رصيدك غير كافٍ. قم بالإيداع أولاً.', 'danger');
-            return;
-        }
-
-        // بدء عمل البوت
-        currentUser.balance -= investAmount;
-        const investment = {
-            id: Date.now(),
-            packageName: pkg.name,
-            amount: investAmount,
-            minProfit: pkg.minProfit,
-            maxProfit: pkg.maxProfit,
-            startTime: Date.now(),
-            duration: 24 * 60 * 60 * 1000, // 24 ساعة
-            status: 'active'
-        };
-
-        currentUser.investments.unshift(investment);
-        currentUser.transactions.unshift({
-            type: `تفعيل بوت (${pkg.name})`,
-            amount: -investAmount,
-            date: new Date().toLocaleString('ar-EG'),
-            status: 'نشط'
+    // اختيار الشخصية
+    charCards.forEach(card => {
+        card.addEventListener('click', () => {
+            charCards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            confirmBtn.disabled = false;
+            gameState.player = { ...wrestlers[card.dataset.char], currentHealth: wrestlers[card.dataset.char].health };
         });
-
-        saveAndUpdate();
-        showNotification('تم تفعيل البوت بنجاح. ستبدأ الأرباح بالظهور خلال 24 ساعة.', 'success');
-
-        // محاكاة انتهاء الـ 24 ساعة (دقيقة واحدة للعرض)
-        setTimeout(() => {
-            completeInvestment(investment.id);
-        }, 60000);
-    });
-});
-
-function completeInvestment(id) {
-    const users = JSON.parse(localStorage.getItem('crypto_users'));
-    const userIndex = users.findIndex(u => u.id === currentUser.id);
-    const user = users[userIndex];
-
-    const investIndex = user.investments.findIndex(i => i.id === id && i.status === 'active');
-    if (investIndex === -1) return;
-
-    const investment = user.investments[investIndex];
-
-    // حساب ربح متغير عشوائي ضمن النطاق المخصص للبوت
-    const profitRate = Math.random() * (investment.maxProfit - investment.minProfit) + investment.minProfit;
-    const profit = investment.amount * profitRate;
-    const totalReturn = investment.amount + profit;
-
-    user.balance += totalReturn;
-    user.profits += profit;
-    investment.status = 'completed';
-    investment.finalProfit = profit;
-
-    user.transactions.unshift({
-        type: `أرباح بوت (${investment.packageName})`,
-        amount: totalReturn,
-        date: new Date().toLocaleString('ar-EG'),
-        status: 'مكتمل'
     });
 
-    users[userIndex] = user;
-    localStorage.setItem('crypto_users', JSON.stringify(users));
+    confirmBtn.addEventListener('click', () => {
+        // اختيار خصم عشوائي
+        const keys = Object.keys(wrestlers);
+        const randomEnemy = keys[Math.floor(Math.random() * keys.length)];
+        gameState.enemy = { ...wrestlers[randomEnemy], currentHealth: wrestlers[randomEnemy].health };
 
-    if (currentUser && currentUser.id === user.id) {
-        currentUser = user;
-        localStorage.setItem('crypto_current_user', JSON.stringify(user));
-        updateUI();
-        showNotification(`اكتملت دورة عمل البوت! الربح المحقق: $${profit.toFixed(2)}`, 'success');
-    }
-}
-
-function saveAndUpdate() {
-    const userIndex = users.findIndex(u => u.id === currentUser.id);
-    users[userIndex] = currentUser;
-    localStorage.setItem('crypto_users', JSON.stringify(users));
-    localStorage.setItem('crypto_current_user', JSON.stringify(currentUser));
-    updateUI();
-}
-
-function renderTransactions() {
-    const list = document.getElementById('transactions-list');
-    if (!currentUser.transactions.length) {
-        list.innerHTML = '<p class="empty-msg">لا توجد عمليات بعد</p>';
-        return;
-    }
-
-    list.innerHTML = currentUser.transactions.map(t => `
-        <div class="transaction-item">
-            <div class="transaction-info">
-                <h4>${t.type}</h4>
-                <div class="status-badge ${getStatusClass(t.status)}">${t.status}</div>
-                <span>${t.date}</span>
-            </div>
-            <div class="transaction-amount ${t.amount >= 0 && t.status === 'مكتمل' ? 'text-success' : ''}">
-                ${t.amount >= 0 ? '+' : ''}${t.amount.toFixed(2)}$
-            </div>
-        </div>
-    `).join('');
-}
-
-function getStatusClass(status) {
-    if (status === 'مكتمل') return 'status-completed';
-    if (status === 'قيد المراجعة') return 'status-pending';
-    if (status === 'نشط') return 'status-active';
-    return '';
-}
-
-function renderInvestments() {
-    const list = document.getElementById('active-investments-list');
-    const activeOnes = currentUser.investments.filter(i => i.status === 'active');
-
-    if (!activeOnes.length) {
-        list.innerHTML = '<p class="empty-msg">ليس لديك بوتات نشطة حالياً. اختر بوت وابدأ جني الأرباح!</p>';
-        return;
-    }
-
-    list.innerHTML = activeOnes.map(i => {
-        const elapsed = Date.now() - i.startTime;
-        const progress = Math.min((elapsed / 60000) * 100, 100); // نستخدم الدقيقة للعرض بدلاً من 24 ساعة
-
-        return `
-            <div class="investment-card">
-                <div class="investment-header">
-                    <h4>بوت ${i.packageName}</h4>
-                    <span class="text-success">جاري التحليل...</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" style="width: ${progress}%"></div>
-                </div>
-                <div class="investment-footer">
-                    <small>المبلغ المشغل: $${i.amount}</small>
-                    <small>أرباح متوقعة: ${ (i.minProfit*100).toFixed(0) }% - ${ (i.maxProfit*100).toFixed(0) }%</small>
-                </div>
-            </div>
-        `;
-    }).join('');
-}
-
-// تحديث شريط التقدم كل ثانية
-setInterval(() => {
-    if (currentUser && currentUser.investments.some(i => i.status === 'active')) {
-        renderInvestments();
-    }
-}, 1000);
-
-function copyAddress() {
-    const addr = document.getElementById('deposit-address').textContent;
-    navigator.clipboard.writeText(addr).then(() => {
-        showNotification('تم نسخ العنوان بنجاح', 'success');
+        initArena();
+        showScreen('arena');
     });
-}
 
-function copyReferral() {
-    const link = document.getElementById('referral-link').textContent;
-    navigator.clipboard.writeText(link).then(() => {
-        showNotification('تم نسخ رابط الإحالة بنجاح', 'success');
+    function initArena() {
+        document.getElementById('player-name').textContent = gameState.player.name;
+        document.getElementById('player-avatar').innerHTML = `<i class="fas ${gameState.player.icon}"></i>`;
+        updateHealth('player');
+
+        document.getElementById('enemy-name').textContent = gameState.enemy.name;
+        document.getElementById('enemy-avatar').innerHTML = `<i class="fas ${gameState.enemy.icon}"></i>`;
+        updateHealth('enemy');
+
+        combatLog.innerHTML = `<p>بدأت المباراة: ${gameState.player.name} ضد ${gameState.enemy.name}!</p>`;
+
+        // تحديد من يبدأ بناءً على السرعة
+        gameState.isPlayerTurn = gameState.player.speed >= gameState.enemy.speed;
+        if (!gameState.isPlayerTurn) {
+            setTimeout(enemyTurn, 1000);
+        }
+    }
+
+    function updateHealth(target) {
+        const fighter = gameState[target];
+        const fill = document.getElementById(`${target}-health-fill`);
+        const text = document.getElementById(`${target}-health-text`);
+
+        const percentage = Math.max(0, (fighter.currentHealth / fighter.health) * 100);
+        fill.style.width = `${percentage}%`;
+        text.textContent = `${Math.ceil(fighter.currentHealth)}/${fighter.health}`;
+
+        // تفعيل الضربة القاضية
+        if (target === 'enemy') {
+            const finisherBtn = document.querySelector('[data-action="finisher"]');
+            finisherBtn.disabled = percentage > 30;
+        }
+    }
+
+    function log(message) {
+        const p = document.createElement('p');
+        p.textContent = message;
+        combatLog.prepend(p);
+    }
+
+    // منطق القتال
+    actionBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (!gameState.isPlayerTurn) return;
+            handleAction(btn.dataset.action, 'player', 'enemy');
+        });
     });
-}
 
-// تحديث أسعار العملات بشكل عشوائي للجمالية
-function updateTicker() {
-    const tickerItems = document.querySelectorAll('.ticker-item');
-    tickerItems.forEach(item => {
-        const priceSpan = item.querySelector('span');
-        let currentPriceText = priceSpan.textContent.match(/\d+\.\d+/)[0];
-        let currentPrice = parseFloat(currentPriceText);
-        const change = (Math.random() - 0.5) * 2; // تغيير بسيط عشوائي
-        const newPrice = currentPrice + (currentPrice * (change / 1000));
-        const perc = (Math.random() * 2).toFixed(2);
+    function handleAction(action, attackerType, targetType) {
+        const attacker = gameState[attackerType];
+        const target = gameState[targetType];
+        let damage = 0;
+        let message = '';
 
-        if (change >= 0) {
-            priceSpan.className = 'price-up';
-            priceSpan.innerHTML = `$${newPrice.toFixed(2)} (+${perc}%)`;
+        if (action === 'block') {
+            gameState[`${attackerType}Blocking`] = true;
+            log(`${attacker.name} اتخذ وضعية الدفاع!`);
+            endTurn();
+            return;
+        }
+
+        // حساب الضرر
+        if (action === 'light') {
+            damage = attacker.power * 0.8;
+            message = `${attacker.name} نفذ هجوماً خفيفاً!`;
+        } else if (action === 'heavy') {
+            // فرصة للإخفاق (20%)
+            if (Math.random() < 0.2) {
+                log(`${attacker.name} حاول هجوماً ثقيلاً لكنه أخطأ!`);
+                endTurn();
+                return;
+            }
+            damage = attacker.power * 1.5;
+            message = `${attacker.name} نفذ هجوماً ثقيلاً مدمرًا!`;
+        } else if (action === 'finisher') {
+            damage = attacker.power * 3;
+            message = `${attacker.name} نفذ حركته القاضية النهائية!`;
+        }
+
+        // تقليل الضرر إذا كان الخصم يدافع
+        if (gameState[`${targetType}Blocking`]) {
+            damage *= 0.3;
+            message += ` (تم صد معظم الهجوم)`;
+            gameState[`${targetType}Blocking`] = false;
+        }
+
+        target.currentHealth -= damage;
+        log(message + ` الحق ضرراً قدره ${Math.ceil(damage)}.`);
+
+        // تأثير الاهتزاز
+        document.getElementById(`${targetType}-avatar`).classList.add('shake');
+        setTimeout(() => document.getElementById(`${targetType}-avatar`).classList.remove('shake'), 500);
+
+        updateHealth(targetType);
+
+        if (target.currentHealth <= 0) {
+            gameOver(attackerType === 'player');
         } else {
-            priceSpan.className = 'price-down';
-            priceSpan.innerHTML = `$${newPrice.toFixed(2)} (-${perc}%)`;
+            endTurn();
         }
-    });
-}
-setInterval(updateTicker, 3000);
-
-// تحديث جدول السوق
-function updateMarketTable() {
-    const marketBody = document.getElementById('market-body');
-    const coins = [
-        { name: 'Bitcoin', symbol: 'BTC', price: 64231.50, vol: '32.1B' },
-        { name: 'Ethereum', symbol: 'ETH', price: 3452.10, vol: '18.4B' },
-        { name: 'BNB', symbol: 'BNB', price: 582.30, vol: '2.5B' },
-        { name: 'Solana', symbol: 'SOL', price: 142.75, vol: '4.1B' },
-        { name: 'Cardano', symbol: 'ADA', price: 0.452, vol: '1.2B' }
-    ];
-
-    marketBody.innerHTML = coins.map(coin => {
-        const change = (Math.random() * 10 - 5).toFixed(2);
-        const changeClass = change >= 0 ? 'price-up' : 'price-down';
-        return `
-            <tr>
-                <td><div class="coin-cell"><strong>${coin.symbol}</strong> <span>${coin.name}</span></div></td>
-                <td>$${coin.price.toLocaleString()}</td>
-                <td class="${changeClass}">${change}%</td>
-                <td>$${coin.vol}</td>
-            </tr>
-        `;
-    }).join('');
-}
-updateMarketTable();
-setInterval(updateMarketTable, 10000);
-
-// الدعم المباشر
-document.getElementById('support-widget').addEventListener('click', () => {
-    showNotification('جاري الاتصال بقسم الدعم الفني... يرجى الانتظار.', 'info');
-});
-
-// قائمة الموبايل
-const mobileMenu = document.getElementById('mobile-menu');
-const navLinksList = document.querySelector('.nav-links');
-
-if (mobileMenu) {
-    mobileMenu.addEventListener('click', () => {
-        navLinksList.classList.toggle('active');
-        // تغيير أيقونة القائمة
-        const icon = mobileMenu.querySelector('i');
-        if (navLinksList.classList.contains('active')) {
-            icon.className = 'fas fa-times';
-        } else {
-            icon.className = 'fas fa-bars';
-        }
-    });
-}
-
-// إغلاق قائمة الموبايل عند الضغط على رابط
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinksList.classList.remove('active');
-        if (mobileMenu) {
-            mobileMenu.querySelector('i').className = 'fas fa-bars';
-        }
-    });
-});
-
-// التحقق من وجود جلسة نشطة عند تحميل الصفحة
-window.addEventListener('load', () => {
-    const savedUser = JSON.parse(localStorage.getItem('crypto_current_user'));
-    if (savedUser) {
-        // تحديث بيانات المستخدم من القائمة الرئيسية لضمان أحدث البيانات
-        const user = users.find(u => u.id === savedUser.id);
-        if (user) loginUser(user);
-    } else {
-        updateUI();
     }
+
+    function endTurn() {
+        gameState.isPlayerTurn = !gameState.isPlayerTurn;
+        actionBtns.forEach(b => b.disabled = !gameState.isPlayerTurn);
+
+        if (!gameState.isPlayerTurn) {
+            setTimeout(enemyTurn, 1500);
+        }
+    }
+
+    function enemyTurn() {
+        const enemy = gameState.enemy;
+        const player = gameState.player;
+        let action = 'light';
+
+        // ذكاء اصطناعي بسيط
+        if ((enemy.currentHealth / enemy.health) < 0.3 && !enemy.blocking) {
+            action = 'block';
+        } else if (Math.random() > 0.6) {
+            action = 'heavy';
+        }
+
+        handleAction(action, 'enemy', 'player');
+    }
+
+    function gameOver(playerWon) {
+        showScreen('result');
+        const title = document.getElementById('result-title');
+        const desc = document.getElementById('result-desc');
+
+        if (playerWon) {
+            title.textContent = 'بطل الحلبة!';
+            title.style.color = 'var(--secondary-color)';
+            desc.textContent = `لقد هزمت ${gameState.enemy.name} وأثبتَّ أنك الأقوى!`;
+        } else {
+            title.textContent = 'هزيمة ساحقة';
+            title.style.color = 'var(--danger)';
+            desc.textContent = `لقد هزمك ${gameState.enemy.name}. تدرب جيداً وعد مرة أخرى.`;
+        }
+    }
+
+    document.getElementById('restart-btn').addEventListener('click', () => {
+        location.reload();
+    });
 });
