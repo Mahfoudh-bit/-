@@ -261,7 +261,10 @@
 
                     <!-- تاريخ العمليات -->
                     <div class="dashboard-card">
-                        <h3>تاريخ العمليات</h3>
+                        <div class="dashboard-card-header">
+                            <h3>تاريخ العمليات</h3>
+                            <button id="download-pdf-btn" class="btn btn-pdf"><i class="fas fa-file-pdf"></i> تحميل PDF</button>
+                        </div>
                         <div class="transactions-list" id="transactions-list">
                             <p class="empty-msg">لا توجد عمليات بعد</p>
                         </div>
@@ -347,6 +350,7 @@
         </div>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
