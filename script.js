@@ -1,143 +1,205 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // الحالة العامة للعبة
-    const state = {
-        questions: {},
-        currentCategory: 'all',
-        categoryQuestions: [],
-        usedQuestions: [],
-        totalQuestionsCount: 0
+    // بيانات المصارعين
+    const wrestlers = {
+        falcon: { name: 'صقر الصحراء', health: 100, power: 15, speed: 25, icon: 'fa-dove' },
+        ghoul: { name: 'الغول', health: 140, power: 25, speed: 10, icon: 'fa-skull' },
+        tiger: { name: 'النمر', health: 120, power: 20, speed: 18, icon: 'fa-cat' }
+    };
+
+    // حالة اللعبة
+    let gameState = {
+        player: null,
+        enemy: null,
+        isPlayerTurn: true,
+        playerBlocking: false,
+        enemyBlocking: false
     };
 
     // عناصر الواجهة
     const screens = {
         splash: document.getElementById('splash-screen'),
-        category: document.getElementById('category-screen'),
-        game: document.getElementById('game-screen')
+        selection: document.getElementById('selection-screen'),
+        arena: document.getElementById('arena-screen'),
+        result: document.getElementById('result-screen')
     };
 
-    const buttons = {
-        start: document.getElementById('start-game-btn'),
-        next: document.getElementById('next-question-btn'),
-        reset: document.getElementById('reset-category-btn'),
-        back: document.querySelectorAll('.back-btn')
-    };
-
-    const display = {
-        categoryName: document.getElementById('current-category-name'),
-        questionText: document.getElementById('question-text'),
-        currentCount: document.getElementById('current-count'),
-        questionCard: document.getElementById('question-card'),
-        loader: document.getElementById('loader')
-    };
-
-    // تحميل الأسئلة عند البداية
-    async function loadQuestions() {
-        display.loader.style.display = 'flex';
-        try {
-            const response = await fetch('questions_arabic.json');
-            if (!response.ok) throw new Error('فشل تحميل الأسئلة');
-            state.questions = await response.json();
-
-            // حساب إجمالي الأسئلة
-            state.totalQuestionsCount = Object.values(state.questions).reduce((acc, curr) => acc + curr.length, 0);
-
-            console.log('تم تحميل الأسئلة بنجاح');
-        } catch (error) {
-            console.error('خطأ:', error);
-            // أسئلة افتراضية في حالة الفشل
-            state.questions = {
-                "personality": ["ما هي أهم قيمة في حياتك؟", "كيف تصف نفسك في 3 كلمات؟"],
-                "relationships": ["ماذا تقدر في أصدقائك؟", "من هو قدوتك؟"]
-            };
-        } finally {
-            display.loader.style.display = 'none';
-        }
-    }
+    const charCards = document.querySelectorAll('.char-card');
+    const confirmBtn = document.getElementById('confirm-selection');
+    const actionBtns = document.querySelectorAll('.action-btn');
+    const combatLog = document.getElementById('combat-log');
 
     // التنقل بين الشاشات
     function showScreen(screenId) {
-        Object.values(screens).forEach(screen => screen.classList.remove('active'));
+        Object.values(screens).forEach(s => s.classList.remove('active'));
         screens[screenId].classList.add('active');
     }
 
-    // بدء اللعبة واختيار الفئة
-    function initCategory(categoryKey) {
-        state.currentCategory = categoryKey;
-        state.usedQuestions = [];
+    // شاشة البداية
+    document.getElementById('start-btn').addEventListener('click', () => showScreen('selection'));
 
-        if (categoryKey === 'all') {
-            state.categoryQuestions = Object.values(state.questions).flat();
-            display.categoryName.textContent = 'مختلط';
-        } else {
-            state.categoryQuestions = [...state.questions[categoryKey]];
-            const categoryNames = {
-                personality: 'الشخصية',
-                ambitions: 'الطموحات',
-                relationships: 'العلاقات',
-                experiences: 'التجارب',
-                opinions: 'الآراء'
-            };
-            display.categoryName.textContent = categoryNames[categoryKey] || 'فئة غير معروفة';
+    // اختيار الشخصية
+    charCards.forEach(card => {
+        card.addEventListener('click', () => {
+            charCards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            confirmBtn.disabled = false;
+            gameState.player = { ...wrestlers[card.dataset.char], currentHealth: wrestlers[card.dataset.char].health };
+        });
+    });
+
+    confirmBtn.addEventListener('click', () => {
+        // اختيار خصم عشوائي
+        const keys = Object.keys(wrestlers);
+        const randomEnemy = keys[Math.floor(Math.random() * keys.length)];
+        gameState.enemy = { ...wrestlers[randomEnemy], currentHealth: wrestlers[randomEnemy].health };
+
+        initArena();
+        showScreen('arena');
+    });
+
+    function initArena() {
+        document.getElementById('player-name').textContent = gameState.player.name;
+        document.getElementById('player-avatar').innerHTML = `<i class="fas ${gameState.player.icon}"></i>`;
+        updateHealth('player');
+
+        document.getElementById('enemy-name').textContent = gameState.enemy.name;
+        document.getElementById('enemy-avatar').innerHTML = `<i class="fas ${gameState.enemy.icon}"></i>`;
+        updateHealth('enemy');
+
+        combatLog.innerHTML = `<p>بدأت المباراة: ${gameState.player.name} ضد ${gameState.enemy.name}!</p>`;
+
+        // تحديد من يبدأ بناءً على السرعة
+        gameState.isPlayerTurn = gameState.player.speed >= gameState.enemy.speed;
+        if (!gameState.isPlayerTurn) {
+            setTimeout(enemyTurn, 1000);
         }
-
-        // تحديث العداد
-        document.getElementById('current-count').textContent = '0';
-        document.getElementById('total-count').textContent = state.categoryQuestions.length;
-        display.questionText.textContent = 'اضغط على "السؤال التالي" للبدء';
-
-        showScreen('game');
     }
 
-    // الحصول على سؤال عشوائي لم يستخدم بعد
-    function getNextQuestion() {
-        const remaining = state.categoryQuestions.filter(q => !state.usedQuestions.includes(q));
+    function updateHealth(target) {
+        const fighter = gameState[target];
+        const fill = document.getElementById(`${target}-health-fill`);
+        const text = document.getElementById(`${target}-health-text`);
 
-        if (remaining.length === 0) {
-            display.questionText.textContent = 'لقد انتهت جميع الأسئلة في هذه الفئة!';
+        const percentage = Math.max(0, (fighter.currentHealth / fighter.health) * 100);
+        fill.style.width = `${percentage}%`;
+        text.textContent = `${Math.ceil(fighter.currentHealth)}/${fighter.health}`;
+
+        // تفعيل الضربة القاضية
+        if (target === 'enemy') {
+            const finisherBtn = document.querySelector('[data-action="finisher"]');
+            finisherBtn.disabled = percentage > 30;
+        }
+    }
+
+    function log(message) {
+        const p = document.createElement('p');
+        p.textContent = message;
+        combatLog.prepend(p);
+    }
+
+    // منطق القتال
+    actionBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (!gameState.isPlayerTurn) return;
+            handleAction(btn.dataset.action, 'player', 'enemy');
+        });
+    });
+
+    function handleAction(action, attackerType, targetType) {
+        const attacker = gameState[attackerType];
+        const target = gameState[targetType];
+        let damage = 0;
+        let message = '';
+
+        if (action === 'block') {
+            gameState[`${attackerType}Blocking`] = true;
+            log(`${attacker.name} اتخذ وضعية الدفاع!`);
+            endTurn();
             return;
         }
 
-        // تأثير حركي للكرت
-        display.questionCard.classList.add('swiping');
+        // حساب الضرر
+        if (action === 'light') {
+            damage = attacker.power * 0.8;
+            message = `${attacker.name} نفذ هجوماً خفيفاً!`;
+        } else if (action === 'heavy') {
+            // فرصة للإخفاق (20%)
+            if (Math.random() < 0.2) {
+                log(`${attacker.name} حاول هجوماً ثقيلاً لكنه أخطأ!`);
+                endTurn();
+                return;
+            }
+            damage = attacker.power * 1.5;
+            message = `${attacker.name} نفذ هجوماً ثقيلاً مدمرًا!`;
+        } else if (action === 'finisher') {
+            damage = attacker.power * 3;
+            message = `${attacker.name} نفذ حركته القاضية النهائية!`;
+        }
 
-        setTimeout(() => {
-            const randomIndex = Math.floor(Math.random() * remaining.length);
-            const question = remaining[randomIndex];
+        // تقليل الضرر إذا كان الخصم يدافع
+        if (gameState[`${targetType}Blocking`]) {
+            damage *= 0.3;
+            message += ` (تم صد معظم الهجوم)`;
+            gameState[`${targetType}Blocking`] = false;
+        }
 
-            state.usedQuestions.push(question);
-            display.questionText.textContent = question;
-            document.getElementById('current-count').textContent = state.usedQuestions.length;
+        target.currentHealth -= damage;
+        log(message + ` الحق ضرراً قدره ${Math.ceil(damage)}.`);
 
-            display.questionCard.classList.remove('swiping');
-        }, 300);
+        // تأثير الاهتزاز
+        document.getElementById(`${targetType}-avatar`).classList.add('shake');
+        setTimeout(() => document.getElementById(`${targetType}-avatar`).classList.remove('shake'), 500);
+
+        updateHealth(targetType);
+
+        if (target.currentHealth <= 0) {
+            gameOver(attackerType === 'player');
+        } else {
+            endTurn();
+        }
     }
 
-    // ربط الأحداث
-    buttons.start.addEventListener('click', () => showScreen('category'));
+    function endTurn() {
+        gameState.isPlayerTurn = !gameState.isPlayerTurn;
+        actionBtns.forEach(b => b.disabled = !gameState.isPlayerTurn);
 
-    document.querySelectorAll('.category-card').forEach(card => {
-        card.addEventListener('click', () => {
-            const category = card.dataset.category;
-            initCategory(category);
-        });
+        if (!gameState.isPlayerTurn) {
+            setTimeout(enemyTurn, 1500);
+        }
+    }
+
+    function enemyTurn() {
+        const enemy = gameState.enemy;
+        const player = gameState.player;
+        let action = 'light';
+
+        // ذكاء اصطناعي بسيط
+        if ((enemy.currentHealth / enemy.health) < 0.3 && !enemy.blocking) {
+            action = 'block';
+        } else if (Math.random() > 0.6) {
+            action = 'heavy';
+        }
+
+        handleAction(action, 'enemy', 'player');
+    }
+
+    function gameOver(playerWon) {
+        showScreen('result');
+        const title = document.getElementById('result-title');
+        const desc = document.getElementById('result-desc');
+
+        if (playerWon) {
+            title.textContent = 'بطل الحلبة!';
+            title.style.color = 'var(--secondary-color)';
+            desc.textContent = `لقد هزمت ${gameState.enemy.name} وأثبتَّ أنك الأقوى!`;
+        } else {
+            title.textContent = 'هزيمة ساحقة';
+            title.style.color = 'var(--danger)';
+            desc.textContent = `لقد هزمك ${gameState.enemy.name}. تدرب جيداً وعد مرة أخرى.`;
+        }
+    }
+
+    document.getElementById('restart-btn').addEventListener('click', () => {
+        location.reload();
     });
-
-    buttons.next.addEventListener('click', getNextQuestion);
-
-    buttons.reset.addEventListener('click', () => {
-        initCategory(state.currentCategory);
-    });
-
-    buttons.back.forEach(btn => {
-        btn.addEventListener('click', () => {
-            if (screens.game.classList.contains('active')) {
-                showScreen('category');
-            } else {
-                showScreen('splash');
-            }
-        });
-    });
-
-    // تهيئة اللعبة
-    loadQuestions();
 });

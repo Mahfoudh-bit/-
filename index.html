@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لعبة مع الأصدقاء | أسئلة لتعميق العلاقات</title>
+    <title>أساطير الحلبة | لعبة المصارعة العربية</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -14,82 +14,113 @@
         <section id="splash-screen" class="screen active">
             <div class="hero-content">
                 <div class="logo-animation">
-                    <i class="fas fa-comments"></i>
+                    <i class="fas fa-trophy"></i>
                 </div>
-                <h1>مع الأصدقاء</h1>
-                <p>اكتشف أصدقاءك بعمق من خلال مجموعة مختارة من الأسئلة الملهمة</p>
-                <button id="start-game-btn" class="btn btn-primary btn-lg">
-                    ابدأ اللعبة <i class="fas fa-play"></i>
+                <h1>أساطير الحلبة</h1>
+                <p>تحدَّ أقوى المصارعين واثبت جدارتك في الحلبة</p>
+                <button id="start-btn" class="btn btn-primary btn-lg">دخول الحلبة</button>
+            </div>
+        </section>
+
+        <!-- شاشة اختيار الشخصيات -->
+        <section id="selection-screen" class="screen">
+            <h2 class="section-title">اختر مصارعك</h2>
+            <div class="characters-grid">
+                <div class="char-card" data-char="falcon">
+                    <div class="char-icon"><i class="fas fa-dove"></i></div>
+                    <h3>صقر الصحراء</h3>
+                    <div class="stats">
+                        <div class="stat"><span>صحة:</span> <span>100</span></div>
+                        <div class="stat"><span>قوة:</span> <span>15</span></div>
+                        <div class="stat"><span>سرعة:</span> <span>25</span></div>
+                    </div>
+                </div>
+                <div class="char-card" data-char="ghoul">
+                    <div class="char-icon"><i class="fas fa-skull"></i></div>
+                    <h3>الغول</h3>
+                    <div class="stats">
+                        <div class="stat"><span>صحة:</span> <span>140</span></div>
+                        <div class="stat"><span>قوة:</span> <span>25</span></div>
+                        <div class="stat"><span>سرعة:</span> <span>10</span></div>
+                    </div>
+                </div>
+                <div class="char-card" data-char="tiger">
+                    <div class="char-icon"><i class="fas fa-cat"></i></div>
+                    <h3>النمر</h3>
+                    <div class="stats">
+                        <div class="stat"><span>صحة:</span> <span>120</span></div>
+                        <div class="stat"><span>قوة:</span> <span>20</span></div>
+                        <div class="stat"><span>سرعة:</span> <span>18</span></div>
+                    </div>
+                </div>
+            </div>
+            <button id="confirm-selection" class="btn btn-secondary btn-lg" disabled>تأكيد الاختيار</button>
+        </section>
+
+        <!-- شاشة القتال -->
+        <section id="arena-screen" class="screen">
+            <div class="arena-top">
+                <div class="fighter-status player-status">
+                    <div class="fighter-info">
+                        <span id="player-name">اللاعب</span>
+                        <div class="health-bar-container">
+                            <div id="player-health-fill" class="health-fill" style="width: 100%;"></div>
+                        </div>
+                        <span id="player-health-text">100/100</span>
+                    </div>
+                    <div class="fighter-avatar" id="player-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+
+                <div class="vs-badge">VS</div>
+
+                <div class="fighter-status enemy-status">
+                    <div class="fighter-avatar" id="enemy-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="fighter-info">
+                        <span id="enemy-name">الخصم</span>
+                        <div class="health-bar-container">
+                            <div id="enemy-health-fill" class="health-fill" style="width: 100%;"></div>
+                        </div>
+                        <span id="enemy-health-text">100/100</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="combat-log" id="combat-log">
+                <p>بدأت المباراة! استعد للقتال.</p>
+            </div>
+
+            <div class="controls-panel">
+                <button class="action-btn" data-action="light">
+                    <i class="fas fa-fist-raised"></i>
+                    <span>هجوم خفيف</span>
+                </button>
+                <button class="action-btn" data-action="heavy">
+                    <i class="fas fa-hammer"></i>
+                    <span>هجوم ثقيل</span>
+                </button>
+                <button class="action-btn" data-action="block">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>دفاع</span>
+                </button>
+                <button class="action-btn special" data-action="finisher" disabled>
+                    <i class="fas fa-skull-crossbones"></i>
+                    <span>ضربة قاضية</span>
                 </button>
             </div>
         </section>
 
-        <!-- شاشة اختيار الفئات -->
-        <section id="category-screen" class="screen">
-            <header class="screen-header">
-                <button class="back-btn"><i class="fas fa-chevron-right"></i></button>
-                <h2>اختر الفئة</h2>
-            </header>
-            <div class="category-grid">
-                <div class="category-card" data-category="personality">
-                    <i class="fas fa-user-circle"></i>
-                    <span>الشخصية</span>
-                </div>
-                <div class="category-card" data-category="ambitions">
-                    <i class="fas fa-rocket"></i>
-                    <span>الطموحات</span>
-                </div>
-                <div class="category-card" data-category="relationships">
-                    <i class="fas fa-heart"></i>
-                    <span>العلاقات</span>
-                </div>
-                <div class="category-card" data-category="experiences">
-                    <i class="fas fa-history"></i>
-                    <span>التجارب</span>
-                </div>
-                <div class="category-card" data-category="opinions">
-                    <i class="fas fa-lightbulb"></i>
-                    <span>الآراء</span>
-                </div>
-                <div class="category-card featured" data-category="all">
-                    <i class="fas fa-random"></i>
-                    <span>مختلط</span>
-                </div>
+        <!-- شاشة النتيجة -->
+        <section id="result-screen" class="screen">
+            <div class="result-content">
+                <h2 id="result-title">فوز!</h2>
+                <p id="result-desc">لقد هزمت خصمك ببراعة.</p>
+                <button id="restart-btn" class="btn btn-primary">لعب مرة أخرى</button>
             </div>
         </section>
-
-        <!-- شاشة اللعب -->
-        <section id="game-screen" class="screen">
-            <header class="screen-header">
-                <button class="back-btn"><i class="fas fa-chevron-right"></i></button>
-                <h2 id="current-category-name">الشخصية</h2>
-                <div class="question-counter"><span id="current-count">0</span>/<span id="total-count">--</span></div>
-            </header>
-
-            <div class="game-content">
-                <div class="card-container">
-                    <div id="question-card" class="card">
-                        <div class="card-inner">
-                            <p id="question-text">اضغط على "السؤال التالي" للبدء</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="game-controls">
-                    <button id="next-question-btn" class="btn btn-primary btn-full btn-lg">
-                        السؤال التالي <i class="fas fa-forward"></i>
-                    </button>
-                    <button id="reset-category-btn" class="btn btn-outline btn-full">
-                        إعادة الفئة <i class="fas fa-undo"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <!-- شاشة التحميل -->
-    <div id="loader" class="loader-overlay" style="display: none;">
-        <div class="spinner"></div>
     </div>
 
     <script src="script.js"></script>
