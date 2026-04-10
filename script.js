@@ -217,6 +217,78 @@ document.getElementById('confirm-withdraw').addEventListener('click', () => {
     showNotification(`تم طلب سحب $${amount} بنجاح`, 'success');
 });
 
+// تحميل كشف العمليات بصيغة PDF
+function downloadTransactionsPDF() {
+    if (!currentUser || !currentUser.transactions.length) {
+        showNotification('لا توجد عمليات لتحميلها', 'danger');
+        return;
+    }
+
+    showNotification('جاري تجهيز ملف PDF...', 'info');
+
+    const element = document.createElement('div');
+    element.dir = 'rtl';
+    element.style.padding = '40px';
+    element.style.color = '#0f172a';
+    element.style.backgroundColor = '#ffffff';
+    element.style.fontFamily = "'Tajawal', sans-serif";
+
+    element.innerHTML = `
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1 style="color: #06b6d4; margin-bottom: 5px;">كريبتو إنفست</h1>
+            <p style="color: #94a3b8;">تقرير العمليات المالية</p>
+        </div>
+
+        <div style="margin-bottom: 30px; border: 1px solid #e2e8f0; padding: 20px; border-radius: 10px;">
+            <p style="margin: 5px 0;"><strong>اسم المستخدم:</strong> ${currentUser.name}</p>
+            <p style="margin: 5px 0;"><strong>البريد الإلكتروني:</strong> ${currentUser.email}</p>
+            <p style="margin: 5px 0;"><strong>تاريخ استخراج التقرير:</strong> ${new Date().toLocaleString('ar-EG')}</p>
+            <p style="margin: 5px 0;"><strong>الرصيد الحالي:</strong> $${currentUser.balance.toFixed(2)}</p>
+        </div>
+
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+            <thead>
+                <tr style="background-color: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                    <th style="padding: 12px; text-align: right; color: #475569;">العملية</th>
+                    <th style="padding: 12px; text-align: right; color: #475569;">الحالة</th>
+                    <th style="padding: 12px; text-align: right; color: #475569;">التاريخ</th>
+                    <th style="padding: 12px; text-align: right; color: #475569;">المبلغ</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${currentUser.transactions.map(t => `
+                    <tr style="border-bottom: 1px solid #f1f5f9;">
+                        <td style="padding: 12px; color: #1e293b;">${t.type}</td>
+                        <td style="padding: 12px; color: #64748b;">${t.status}</td>
+                        <td style="padding: 12px; color: #64748b;">${t.date}</td>
+                        <td style="padding: 12px; font-weight: bold; color: ${t.amount >= 0 ? '#10b981' : '#ef4444'};">
+                            ${t.amount >= 0 ? '+' : ''}${t.amount.toFixed(2)}$
+                        </td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 50px; text-align: center; border-top: 1px solid #e2e8f0; padding-top: 20px; color: #94a3b8; font-size: 0.9rem;">
+            تم إنشاء هذا التقرير آلياً بواسطة منصة كريبتو إنفست. جميع الحقوق محفوظة © 2025
+        </div>
+    `;
+
+    const opt = {
+        margin: 10,
+        filename: `crypto_invest_report_${currentUser.id}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().set(opt).from(element).save().then(() => {
+        showNotification('تم تحميل الملف بنجاح', 'success');
+    });
+}
+
+document.getElementById('download-pdf-btn').addEventListener('click', downloadTransactionsPDF);
+
 // الاستثمار (تفعيل البوتات)
 const investBtns = document.querySelectorAll('.invest-btn');
 const packageData = {
